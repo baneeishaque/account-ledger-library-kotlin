@@ -1,7 +1,9 @@
 package account.ledger.library.operations
 
+import account.ledger.library.api.response.AccountDenominationsResponse
 import account.ledger.library.api.response.AccountsResponse
 import account.ledger.library.api.response.MultipleTransactionResponse
+import account.ledger.library.retrofit.data.AccountDenominationsDataSource
 import account.ledger.library.retrofit.data.AccountsDataSource
 import account.ledger.library.retrofit.data.MultipleTransactionDataSource
 import common.utils.library.utils.ApiUtilsCommon
@@ -28,6 +30,29 @@ object ServerOperations {
 
                     userId = userId,
                     parentAccountId = parentAccountId
+                )
+            }
+        }, isConsoleMode = isConsoleMode, isDevelopmentMode = isDevelopmentMode)
+    }
+
+    @JvmStatic
+    fun getAccountDenominations(
+
+        userId: UInt,
+        accountId: UInt,
+        isConsoleMode: Boolean,
+        isDevelopmentMode: Boolean
+
+    ): Result<AccountDenominationsResponse> {
+
+        return ApiUtilsInteractiveCommon.getResultFromApiRequestWithOptionalRetries(apiCallFunction = fun(): Result<AccountDenominationsResponse> {
+
+            return runBlocking {
+
+                AccountDenominationsDataSource().selectAccountDenominations(
+
+                    userId = userId,
+                    accountId = accountId
                 )
             }
         }, isConsoleMode = isConsoleMode, isDevelopmentMode = isDevelopmentMode)

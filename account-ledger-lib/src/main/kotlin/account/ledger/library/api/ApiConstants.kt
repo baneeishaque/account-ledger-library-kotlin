@@ -19,4 +19,5 @@ internal object ApiConstants {
     internal const val insertAccountMethod = "insert_Account"
     internal const val updateAccountMethod = "update_account"
     internal const val deleteAccountMethod = "delete_account"
+    internal const val selectAccountDenominationsMethod = "select_Account_Denominations_v2"
 }

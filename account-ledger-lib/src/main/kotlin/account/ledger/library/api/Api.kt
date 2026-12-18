@@ -1,5 +1,6 @@
 package account.ledger.library.api
 
+import account.ledger.library.api.response.AccountDenominationsResponse
 import account.ledger.library.api.response.AccountsResponse
 import account.ledger.library.api.response.AuthenticationResponse
 import account.ledger.library.api.response.TransactionManipulationResponse
@@ -27,6 +28,12 @@ interface Api {
 
     @GET("${ApiConstants.selectUserAccountsFullMethod}.${ApiConstants.serverFileExtension}")
     suspend fun selectUserAccountsFull(@Query("user_id") userId: UInt): Response<AccountsResponse>
+
+    @GET("${ApiConstants.selectAccountDenominationsMethod}.${ApiConstants.serverFileExtension}")
+    suspend fun selectAccountDenominations(
+        @Query("user_id") userId: UInt,
+        @Query("account_id") accountId: UInt
+    ): Response<AccountDenominationsResponse>
 
     @GET("${ApiConstants.selectUserTransactionsV2MMethod}.${ApiConstants.serverFileExtension}")
     suspend fun selectUserTransactionsV2M(
