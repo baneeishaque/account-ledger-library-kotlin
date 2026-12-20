@@ -43,7 +43,7 @@ dependencies {
     implementation("com.massisframework:j-text-utils:0.3.4")
 
     // Dotenv
-    implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")
+    implementation("io.github.cdimascio:dotenv-kotlin:6.6.0")
 
     // Ktor client
     implementation("io.ktor:ktor-client-core:$ktorVersion")
